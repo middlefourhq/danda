@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Danda retraction",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["spec_version", "type", "retraction_id", "signal_id", "reporter", "reason", "issued_at"],
+  "properties": {
+    "spec_version": { "const": "0.1" },
+    "type": { "const": "retract" },
+    "retraction_id": { "$ref": "#/$defs/uuid" },
+    "signal_id": { "$ref": "#/$defs/uuid" },
+    "reporter": { "$ref": "#/$defs/participant" },
+    "reason": { "enum": ["reported_in_error", "cleared_after_review"] },
+    "issued_at": { "$ref": "#/$defs/timestamp" }
+  },
+  "$defs": {
+    "uuid": {
+      "description": "Random UUID (version 4), lower case.",
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "participant": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,62}$" },
+    "timestamp": {
+      "description": "UTC, whole seconds, for example 2030-01-01T09:00:00Z.",
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+    }
+  }
+}

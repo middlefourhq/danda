@@ -1,0 +1,463 @@
+{
+  "receiver": {"known_keys":[{"scheme":"example-opaque","key_id":"example-key-1"}]},
+  "subject": {"scheme":"example-opaque","key_id":"example-key-1","value":"synthetic-account-1"},
+  "messages": {
+    "report_a": {
+      "spec_version": "0.1",
+      "type": "report",
+      "signal_id": "00000000-0000-4000-8000-000000000001",
+      "reporter": "participant-a",
+      "subject": {"scheme":"example-opaque","key_id":"example-key-1","value":"synthetic-account-1"},
+      "reason": "suspected_mule_account",
+      "evidence_origin": {"type":"own_records"},
+      "issued_at": "2030-01-01T09:00:00Z",
+      "expires_at": "2030-01-08T09:00:00Z"
+    },
+    "report_a_changed": {
+      "spec_version": "0.1",
+      "type": "report",
+      "signal_id": "00000000-0000-4000-8000-000000000001",
+      "reporter": "participant-a",
+      "subject": {"scheme":"example-opaque","key_id":"example-key-1","value":"synthetic-account-1"},
+      "reason": "suspected_mule_account",
+      "evidence_origin": {"type":"own_records"},
+      "issued_at": "2030-01-01T09:00:00Z",
+      "expires_at": "2030-01-09T09:00:00Z"
+    },
+    "report_a_no_expiry": {
+      "spec_version": "0.1",
+      "type": "report",
+      "signal_id": "00000000-0000-4000-8000-000000000001",
+      "reporter": "participant-a",
+      "subject": {"scheme":"example-opaque","key_id":"example-key-1","value":"synthetic-account-1"},
+      "reason": "suspected_mule_account",
+      "evidence_origin": {"type":"own_records"},
+      "issued_at": "2030-01-01T09:00:00Z"
+    },
+    "report_a_expiry_before_issue": {
+      "spec_version": "0.1",
+      "type": "report",
+      "signal_id": "00000000-0000-4000-8000-000000000001",
+      "reporter": "participant-a",
+      "subject": {"scheme":"example-opaque","key_id":"example-key-1","value":"synthetic-account-1"},
+      "reason": "suspected_mule_account",
+      "evidence_origin": {"type":"own_records"},
+      "issued_at": "2030-01-01T09:00:00Z",
+      "expires_at": "2029-12-31T09:00:00Z"
+    },
+    "report_a_impossible_date": {
+      "spec_version": "0.1",
+      "type": "report",
+      "signal_id": "00000000-0000-4000-8000-000000000001",
+      "reporter": "participant-a",
+      "subject": {"scheme":"example-opaque","key_id":"example-key-1","value":"synthetic-account-1"},
+      "reason": "suspected_mule_account",
+      "evidence_origin": {"type":"own_records"},
+      "issued_at": "2030-01-01T09:00:00Z",
+      "expires_at": "2030-02-30T09:00:00Z"
+    },
+    "report_a_not_utc": {
+      "spec_version": "0.1",
+      "type": "report",
+      "signal_id": "00000000-0000-4000-8000-000000000001",
+      "reporter": "participant-a",
+      "subject": {"scheme":"example-opaque","key_id":"example-key-1","value":"synthetic-account-1"},
+      "reason": "suspected_mule_account",
+      "evidence_origin": {"type":"own_records"},
+      "issued_at": "2030-01-01T09:00:00Z",
+      "expires_at": "2030-01-08T09:00:00+01:00"
+    },
+    "report_a_unknown_version": {
+      "spec_version": "9.9",
+      "type": "report",
+      "signal_id": "00000000-0000-4000-8000-000000000001",
+      "reporter": "participant-a",
+      "subject": {"scheme":"example-opaque","key_id":"example-key-1","value":"synthetic-account-1"},
+      "reason": "suspected_mule_account",
+      "evidence_origin": {"type":"own_records"},
+      "issued_at": "2030-01-01T09:00:00Z",
+      "expires_at": "2030-01-08T09:00:00Z"
+    },
+    "report_a_extra_field": {
+      "spec_version": "0.1",
+      "type": "report",
+      "signal_id": "00000000-0000-4000-8000-000000000001",
+      "reporter": "participant-a",
+      "subject": {"scheme":"example-opaque","key_id":"example-key-1","value":"synthetic-account-1"},
+      "reason": "suspected_mule_account",
+      "evidence_origin": {"type":"own_records"},
+      "issued_at": "2030-01-01T09:00:00Z",
+      "expires_at": "2030-01-08T09:00:00Z",
+      "notes": "synthetic free text"
+    },
+    "report_a_unknown_scheme": {
+      "spec_version": "0.1",
+      "type": "report",
+      "signal_id": "00000000-0000-4000-8000-000000000001",
+      "reporter": "participant-a",
+      "subject": {"scheme":"example-unknown","key_id":"example-key-1","value":"synthetic-account-1"},
+      "reason": "suspected_mule_account",
+      "evidence_origin": {"type":"own_records"},
+      "issued_at": "2030-01-01T09:00:00Z",
+      "expires_at": "2030-01-08T09:00:00Z"
+    },
+    "report_a_unknown_key": {
+      "spec_version": "0.1",
+      "type": "report",
+      "signal_id": "00000000-0000-4000-8000-000000000002",
+      "reporter": "participant-a",
+      "subject": {"scheme":"example-opaque","key_id":"example-key-9","value":"synthetic-account-1"},
+      "reason": "suspected_mule_account",
+      "evidence_origin": {"type":"own_records"},
+      "issued_at": "2030-01-01T09:00:00Z",
+      "expires_at": "2030-01-08T09:00:00Z"
+    },
+    "report_b_own_records": {
+      "spec_version": "0.1",
+      "type": "report",
+      "signal_id": "00000000-0000-4000-8000-000000000002",
+      "reporter": "participant-b",
+      "subject": {"scheme":"example-opaque","key_id":"example-key-1","value":"synthetic-account-1"},
+      "reason": "suspected_mule_account",
+      "evidence_origin": {"type":"own_records"},
+      "issued_at": "2030-01-01T09:00:00Z",
+      "expires_at": "2030-01-08T09:00:00Z"
+    },
+    "report_b_relays_a": {
+      "spec_version": "0.1",
+      "type": "report",
+      "signal_id": "00000000-0000-4000-8000-000000000003",
+      "reporter": "participant-b",
+      "subject": {"scheme":"example-opaque","key_id":"example-key-1","value":"synthetic-account-1"},
+      "reason": "suspected_mule_account",
+      "evidence_origin": {"type":"relayed","reporter":"participant-a","signal_id":"00000000-0000-4000-8000-000000000001"},
+      "issued_at": "2030-01-01T10:00:00Z",
+      "expires_at": "2030-01-08T09:00:00Z"
+    },
+    "report_a_reordered": {
+      "expires_at": "2030-01-08T09:00:00Z",
+      "issued_at": "2030-01-01T09:00:00Z",
+      "evidence_origin": {"type":"own_records"},
+      "reason": "suspected_mule_account",
+      "subject": {"scheme":"example-opaque","key_id":"example-key-1","value":"synthetic-account-1"},
+      "reporter": "participant-a",
+      "signal_id": "00000000-0000-4000-8000-000000000001",
+      "type": "report",
+      "spec_version": "0.1"
+    },
+    "report_a_second": {
+      "spec_version": "0.1",
+      "type": "report",
+      "signal_id": "00000000-0000-4000-8000-000000000002",
+      "reporter": "participant-a",
+      "subject": {"scheme":"example-opaque","key_id":"example-key-1","value":"synthetic-account-1"},
+      "reason": "suspected_mule_account",
+      "evidence_origin": {"type":"own_records"},
+      "issued_at": "2030-01-01T09:00:00Z",
+      "expires_at": "2030-01-08T09:00:00Z"
+    },
+    "report_b_same_signal_id": {
+      "spec_version": "0.1",
+      "type": "report",
+      "signal_id": "00000000-0000-4000-8000-000000000001",
+      "reporter": "participant-b",
+      "subject": {"scheme":"example-opaque","key_id":"example-key-1","value":"synthetic-account-1"},
+      "reason": "suspected_mule_account",
+      "evidence_origin": {"type":"own_records"},
+      "issued_at": "2030-01-01T09:00:00Z",
+      "expires_at": "2030-01-08T09:00:00Z"
+    },
+    "report_b_relay_later_expiry": {
+      "spec_version": "0.1",
+      "type": "report",
+      "signal_id": "00000000-0000-4000-8000-000000000003",
+      "reporter": "participant-b",
+      "subject": {"scheme":"example-opaque","key_id":"example-key-1","value":"synthetic-account-1"},
+      "reason": "suspected_mule_account",
+      "evidence_origin": {"type":"relayed","reporter":"participant-a","signal_id":"00000000-0000-4000-8000-000000000001"},
+      "issued_at": "2030-01-01T09:00:00Z",
+      "expires_at": "2030-01-09T09:00:00Z"
+    },
+    "report_b_relay_other_subject": {
+      "spec_version": "0.1",
+      "type": "report",
+      "signal_id": "00000000-0000-4000-8000-000000000003",
+      "reporter": "participant-b",
+      "subject": {"scheme":"example-opaque","key_id":"example-key-1","value":"synthetic-account-2"},
+      "reason": "suspected_mule_account",
+      "evidence_origin": {"type":"relayed","reporter":"participant-a","signal_id":"00000000-0000-4000-8000-000000000001"},
+      "issued_at": "2030-01-01T09:00:00Z",
+      "expires_at": "2030-01-08T09:00:00Z"
+    },
+    "report_c_relays_relay": {
+      "spec_version": "0.1",
+      "type": "report",
+      "signal_id": "00000000-0000-4000-8000-000000000004",
+      "reporter": "participant-c",
+      "subject": {"scheme":"example-opaque","key_id":"example-key-1","value":"synthetic-account-1"},
+      "reason": "suspected_mule_account",
+      "evidence_origin": {"type":"relayed","reporter":"participant-b","signal_id":"00000000-0000-4000-8000-000000000003"},
+      "issued_at": "2030-01-01T09:00:00Z",
+      "expires_at": "2030-01-08T09:00:00Z"
+    },
+    "retract_a_impossible_date": {
+      "spec_version": "0.1",
+      "type": "retract",
+      "retraction_id": "00000000-0000-4000-8000-000000000101",
+      "signal_id": "00000000-0000-4000-8000-000000000001",
+      "reporter": "participant-a",
+      "reason": "reported_in_error",
+      "issued_at": "2030-02-30T09:00:00Z"
+    },
+    "retract_a_extra_field": {
+      "spec_version": "0.1",
+      "type": "retract",
+      "retraction_id": "00000000-0000-4000-8000-000000000101",
+      "signal_id": "00000000-0000-4000-8000-000000000001",
+      "reporter": "participant-a",
+      "reason": "reported_in_error",
+      "issued_at": "2030-01-02T09:00:00Z",
+      "notes": "synthetic free text"
+    },
+    "retract_a": {
+      "spec_version": "0.1",
+      "type": "retract",
+      "retraction_id": "00000000-0000-4000-8000-000000000101",
+      "signal_id": "00000000-0000-4000-8000-000000000001",
+      "reporter": "participant-a",
+      "reason": "reported_in_error",
+      "issued_at": "2030-01-02T09:00:00Z"
+    },
+    "retract_a_after_expiry": {
+      "spec_version": "0.1",
+      "type": "retract",
+      "retraction_id": "00000000-0000-4000-8000-000000000101",
+      "signal_id": "00000000-0000-4000-8000-000000000001",
+      "reporter": "participant-a",
+      "reason": "reported_in_error",
+      "issued_at": "2030-01-10T09:00:00Z"
+    },
+    "retract_by_b": {
+      "spec_version": "0.1",
+      "type": "retract",
+      "retraction_id": "00000000-0000-4000-8000-000000000102",
+      "signal_id": "00000000-0000-4000-8000-000000000001",
+      "reporter": "participant-b",
+      "reason": "reported_in_error",
+      "issued_at": "2030-01-02T09:00:00Z"
+    }
+  },
+  "cases": [
+    {
+      "name": "1. Valid report is accepted",
+      "steps": [
+        {"at":"2030-01-01T12:00:00Z","sender":"participant-a","message":"report_a","expect":{"outcome":"accepted"}}
+      ],
+      "final": {"at":"2030-01-01T12:00:00Z","signals":{"participant-a/00000000-0000-4000-8000-000000000001":"active"},"independent_reporters":1}
+    },
+    {
+      "name": "2. Duplicate report changes nothing",
+      "steps": [
+        {"at":"2030-01-01T12:00:00Z","sender":"participant-a","message":"report_a","expect":{"outcome":"accepted"}},
+        {"at":"2030-01-02T12:00:00Z","sender":"participant-a","message":"report_a","expect":{"outcome":"duplicate"}}
+      ],
+      "final": {"at":"2030-01-02T12:00:00Z","signals":{"participant-a/00000000-0000-4000-8000-000000000001":"active"},"independent_reporters":1}
+    },
+    {
+      "name": "3. Expired report is rejected, including at the exact expiry time",
+      "steps": [
+        {"at":"2030-01-08T09:00:00Z","sender":"participant-a","message":"report_a","expect":{"outcome":"rejected","reason":"expired"}},
+        {"at":"2030-01-09T12:00:00Z","sender":"participant-a","message":"report_a","expect":{"outcome":"rejected","reason":"expired"}}
+      ],
+      "final": {"at":"2030-01-09T12:00:00Z","signals":{},"independent_reporters":0}
+    },
+    {
+      "name": "4. Missing or invalid expiry is rejected",
+      "steps": [
+        {"at":"2030-01-01T12:00:00Z","sender":"participant-a","message":"report_a_no_expiry","expect":{"outcome":"rejected","reason":"invalid_message"}},
+        {"at":"2030-01-01T12:00:00Z","sender":"participant-a","message":"report_a_expiry_before_issue","expect":{"outcome":"rejected","reason":"invalid_message"}},
+        {"at":"2030-01-01T12:00:00Z","sender":"participant-a","message":"report_a_impossible_date","expect":{"outcome":"rejected","reason":"invalid_message"}},
+        {"at":"2030-01-01T12:00:00Z","sender":"participant-a","message":"report_a_not_utc","expect":{"outcome":"rejected","reason":"invalid_message"}}
+      ],
+      "final": {"at":"2030-01-01T12:00:00Z","signals":{},"independent_reporters":0}
+    },
+    {
+      "name": "5. Valid retraction withdraws the signal; repeating it changes nothing",
+      "steps": [
+        {"at":"2030-01-01T12:00:00Z","sender":"participant-a","message":"report_a","expect":{"outcome":"accepted"}},
+        {"at":"2030-01-02T12:00:00Z","sender":"participant-a","message":"retract_a","expect":{"outcome":"accepted","must_retract":[]}},
+        {"at":"2030-01-02T12:00:00Z","sender":"participant-a","message":"retract_a","expect":{"outcome":"duplicate"}}
+      ],
+      "final": {"at":"2030-01-02T12:00:00Z","signals":{"participant-a/00000000-0000-4000-8000-000000000001":"withdrawn"},"independent_reporters":0}
+    },
+    {
+      "name": "6. Report replayed after retraction stays withdrawn",
+      "steps": [
+        {"at":"2030-01-01T12:00:00Z","sender":"participant-a","message":"report_a","expect":{"outcome":"accepted"}},
+        {"at":"2030-01-02T12:00:00Z","sender":"participant-a","message":"retract_a","expect":{"outcome":"accepted","must_retract":[]}},
+        {"at":"2030-01-03T12:00:00Z","sender":"participant-a","message":"report_a","expect":{"outcome":"withdrawn"}}
+      ],
+      "final": {"at":"2030-01-03T12:00:00Z","signals":{"participant-a/00000000-0000-4000-8000-000000000001":"withdrawn"},"independent_reporters":0}
+    },
+    {
+      "name": "7. Retraction that arrives before its report is remembered",
+      "sent_relays": [{"signal_id":"00000000-0000-4000-8000-000000000201","origin_reporter":"participant-a","origin_signal_id":"00000000-0000-4000-8000-000000000001"}],
+      "steps": [
+        {"at":"2030-01-02T12:00:00Z","sender":"participant-a","message":"retract_a","expect":{"outcome":"accepted","must_retract":["00000000-0000-4000-8000-000000000201"]}},
+        {"at":"2030-01-03T12:00:00Z","sender":"participant-a","message":"report_a","expect":{"outcome":"withdrawn"}}
+      ],
+      "final": {"at":"2030-01-03T12:00:00Z","signals":{"participant-a/00000000-0000-4000-8000-000000000001":"withdrawn"},"independent_reporters":0}
+    },
+    {
+      "name": "8. Retraction by a different participant has no effect on the signal",
+      "steps": [
+        {"at":"2030-01-01T12:00:00Z","sender":"participant-a","message":"report_a","expect":{"outcome":"accepted"}},
+        {"at":"2030-01-02T12:00:00Z","sender":"participant-b","message":"retract_by_b","expect":{"outcome":"accepted","must_retract":[]}}
+      ],
+      "final": {"at":"2030-01-02T12:00:00Z","signals":{"participant-a/00000000-0000-4000-8000-000000000001":"active","participant-b/00000000-0000-4000-8000-000000000001":"withdrawn"},"independent_reporters":1}
+    },
+    {
+      "name": "9. Retraction after expiry is recorded and passed on",
+      "sent_relays": [{"signal_id":"00000000-0000-4000-8000-000000000201","origin_reporter":"participant-a","origin_signal_id":"00000000-0000-4000-8000-000000000001"}],
+      "steps": [
+        {"at":"2030-01-01T12:00:00Z","sender":"participant-a","message":"report_a","expect":{"outcome":"accepted"}},
+        {"at":"2030-01-10T12:00:00Z","sender":"participant-a","message":"retract_a_after_expiry","expect":{"outcome":"accepted","must_retract":["00000000-0000-4000-8000-000000000201"]}}
+      ],
+      "final": {"at":"2030-01-10T12:00:00Z","signals":{"participant-a/00000000-0000-4000-8000-000000000001":"withdrawn"},"independent_reporters":0}
+    },
+    {
+      "name": "10a. Relayed report does not raise independent corroboration",
+      "steps": [
+        {"at":"2030-01-01T12:00:00Z","sender":"participant-a","message":"report_a","expect":{"outcome":"accepted"}},
+        {"at":"2030-01-01T12:00:00Z","sender":"participant-b","message":"report_b_relays_a","expect":{"outcome":"accepted"}}
+      ],
+      "final": {"at":"2030-01-01T12:00:00Z","signals":{"participant-a/00000000-0000-4000-8000-000000000001":"active","participant-b/00000000-0000-4000-8000-000000000003":"active"},"independent_reporters":1}
+    },
+    {
+      "name": "10b. Report from a second participant's own records does",
+      "steps": [
+        {"at":"2030-01-01T12:00:00Z","sender":"participant-a","message":"report_a","expect":{"outcome":"accepted"}},
+        {"at":"2030-01-01T12:00:00Z","sender":"participant-b","message":"report_b_own_records","expect":{"outcome":"accepted"}}
+      ],
+      "final": {"at":"2030-01-01T12:00:00Z","signals":{"participant-a/00000000-0000-4000-8000-000000000001":"active","participant-b/00000000-0000-4000-8000-000000000002":"active"},"independent_reporters":2}
+    },
+    {
+      "name": "11. Unknown scheme or key is unmatched, not clear",
+      "steps": [
+        {"at":"2030-01-01T12:00:00Z","sender":"participant-a","message":"report_a_unknown_scheme","expect":{"outcome":"accepted"}},
+        {"at":"2030-01-01T12:00:00Z","sender":"participant-a","message":"report_a_unknown_key","expect":{"outcome":"accepted"}}
+      ],
+      "final": {"at":"2030-01-01T12:00:00Z","signals":{"participant-a/00000000-0000-4000-8000-000000000001":"unmatched","participant-a/00000000-0000-4000-8000-000000000002":"unmatched"},"independent_reporters":0}
+    },
+    {
+      "name": "12. Unknown spec_version is rejected",
+      "steps": [
+        {"at":"2030-01-01T12:00:00Z","sender":"participant-a","message":"report_a_unknown_version","expect":{"outcome":"rejected","reason":"unsupported_version"}}
+      ],
+      "final": {"at":"2030-01-01T12:00:00Z","signals":{},"independent_reporters":0}
+    },
+    {
+      "name": "13. Early retraction by the wrong participant does not suppress the report",
+      "steps": [
+        {"at":"2030-01-01T12:00:00Z","sender":"participant-b","message":"retract_by_b","expect":{"outcome":"accepted","must_retract":[]}},
+        {"at":"2030-01-01T12:00:00Z","sender":"participant-a","message":"report_a","expect":{"outcome":"accepted"}}
+      ],
+      "final": {"at":"2030-01-01T12:00:00Z","signals":{"participant-b/00000000-0000-4000-8000-000000000001":"withdrawn","participant-a/00000000-0000-4000-8000-000000000001":"active"},"independent_reporters":1}
+    },
+    {
+      "name": "14. Reused signal_id with different content is rejected",
+      "steps": [
+        {"at":"2030-01-01T12:00:00Z","sender":"participant-a","message":"report_a","expect":{"outcome":"accepted"}},
+        {"at":"2030-01-02T12:00:00Z","sender":"participant-a","message":"report_a_changed","expect":{"outcome":"rejected","reason":"conflicting_report"}}
+      ],
+      "final": {"at":"2030-01-02T12:00:00Z","signals":{"participant-a/00000000-0000-4000-8000-000000000001":"active"},"independent_reporters":1}
+    },
+    {
+      "name": "15. Reporter that differs from the authenticated sender is rejected",
+      "steps": [
+        {"at":"2030-01-01T12:00:00Z","sender":"participant-b","message":"report_a","expect":{"outcome":"rejected","reason":"sender_mismatch"}},
+        {"at":"2030-01-01T12:00:00Z","sender":"participant-a","message":"report_a","expect":{"outcome":"accepted"}},
+        {"at":"2030-01-02T12:00:00Z","sender":"participant-b","message":"retract_a","expect":{"outcome":"rejected","reason":"sender_mismatch"}}
+      ],
+      "final": {"at":"2030-01-02T12:00:00Z","signals":{"participant-a/00000000-0000-4000-8000-000000000001":"active"},"independent_reporters":1}
+    },
+    {
+      "name": "16a. Relay of a withdrawn signal does not restore it",
+      "steps": [
+        {"at":"2030-01-01T12:00:00Z","sender":"participant-a","message":"report_a","expect":{"outcome":"accepted"}},
+        {"at":"2030-01-02T12:00:00Z","sender":"participant-a","message":"retract_a","expect":{"outcome":"accepted","must_retract":[]}},
+        {"at":"2030-01-03T12:00:00Z","sender":"participant-b","message":"report_b_relays_a","expect":{"outcome":"withdrawn"}}
+      ],
+      "final": {"at":"2030-01-03T12:00:00Z","signals":{"participant-a/00000000-0000-4000-8000-000000000001":"withdrawn","participant-b/00000000-0000-4000-8000-000000000003":"withdrawn"},"independent_reporters":0}
+    },
+    {
+      "name": "16b. Retracting the original withdraws a relay already held",
+      "steps": [
+        {"at":"2030-01-01T12:00:00Z","sender":"participant-a","message":"report_a","expect":{"outcome":"accepted"}},
+        {"at":"2030-01-01T12:00:00Z","sender":"participant-b","message":"report_b_relays_a","expect":{"outcome":"accepted"}},
+        {"at":"2030-01-02T12:00:00Z","sender":"participant-a","message":"retract_a","expect":{"outcome":"accepted","must_retract":[]}}
+      ],
+      "final": {"at":"2030-01-02T12:00:00Z","signals":{"participant-a/00000000-0000-4000-8000-000000000001":"withdrawn","participant-b/00000000-0000-4000-8000-000000000003":"withdrawn"},"independent_reporters":0}
+    },
+    {
+      "name": "17. Message with an extra field is rejected",
+      "steps": [
+        {"at":"2030-01-01T12:00:00Z","sender":"participant-a","message":"report_a_extra_field","expect":{"outcome":"rejected","reason":"invalid_message"}}
+      ],
+      "final": {"at":"2030-01-01T12:00:00Z","signals":{},"independent_reporters":0}
+    },
+    {
+      "name": "18. Early retraction still works when another participant reuses the signal_id",
+      "steps": [
+        {"at":"2030-01-01T12:00:00Z","sender":"participant-b","message":"report_b_same_signal_id","expect":{"outcome":"accepted"}},
+        {"at":"2030-01-02T12:00:00Z","sender":"participant-a","message":"retract_a","expect":{"outcome":"accepted","must_retract":[]}},
+        {"at":"2030-01-03T12:00:00Z","sender":"participant-a","message":"report_a","expect":{"outcome":"withdrawn"}}
+      ],
+      "final": {"at":"2030-01-03T12:00:00Z","signals":{"participant-a/00000000-0000-4000-8000-000000000001":"withdrawn","participant-b/00000000-0000-4000-8000-000000000001":"active"},"independent_reporters":1}
+    },
+    {
+      "name": "19. Relay that breaks the relay rules is rejected",
+      "steps": [
+        {"at":"2030-01-01T12:00:00Z","sender":"participant-a","message":"report_a","expect":{"outcome":"accepted"}},
+        {"at":"2030-01-01T12:00:00Z","sender":"participant-b","message":"report_b_relay_later_expiry","expect":{"outcome":"rejected","reason":"invalid_relay"}},
+        {"at":"2030-01-01T12:00:00Z","sender":"participant-b","message":"report_b_relay_other_subject","expect":{"outcome":"rejected","reason":"invalid_relay"}},
+        {"at":"2030-01-01T12:00:00Z","sender":"participant-b","message":"report_b_relays_a","expect":{"outcome":"accepted"}},
+        {"at":"2030-01-01T12:00:00Z","sender":"participant-c","message":"report_c_relays_relay","expect":{"outcome":"rejected","reason":"invalid_relay"}}
+      ],
+      "final": {"at":"2030-01-01T12:00:00Z","signals":{"participant-a/00000000-0000-4000-8000-000000000001":"active","participant-b/00000000-0000-4000-8000-000000000003":"active"},"independent_reporters":1}
+    },
+    {
+      "name": "20. Two signals from one reporter count once",
+      "steps": [
+        {"at":"2030-01-01T12:00:00Z","sender":"participant-a","message":"report_a","expect":{"outcome":"accepted"}},
+        {"at":"2030-01-01T12:00:00Z","sender":"participant-a","message":"report_a_second","expect":{"outcome":"accepted"}}
+      ],
+      "final": {"at":"2030-01-01T12:00:00Z","signals":{"participant-a/00000000-0000-4000-8000-000000000001":"active","participant-a/00000000-0000-4000-8000-000000000002":"active"},"independent_reporters":1}
+    },
+    {
+      "name": "21. Held signals expire, even when unmatched",
+      "steps": [
+        {"at":"2030-01-01T12:00:00Z","sender":"participant-a","message":"report_a","expect":{"outcome":"accepted"}},
+        {"at":"2030-01-01T12:00:00Z","sender":"participant-a","message":"report_a_unknown_key","expect":{"outcome":"accepted"}}
+      ],
+      "final": {"at":"2030-01-09T12:00:00Z","signals":{"participant-a/00000000-0000-4000-8000-000000000001":"expired","participant-a/00000000-0000-4000-8000-000000000002":"expired"},"independent_reporters":0}
+    },
+    {
+      "name": "22. Field order does not make a report different",
+      "steps": [
+        {"at":"2030-01-01T12:00:00Z","sender":"participant-a","message":"report_a","expect":{"outcome":"accepted"}},
+        {"at":"2030-01-02T12:00:00Z","sender":"participant-a","message":"report_a_reordered","expect":{"outcome":"duplicate"}}
+      ],
+      "final": {"at":"2030-01-02T12:00:00Z","signals":{"participant-a/00000000-0000-4000-8000-000000000001":"active"},"independent_reporters":1}
+    },
+    {
+      "name": "23. Invalid retraction is rejected",
+      "steps": [
+        {"at":"2030-01-01T12:00:00Z","sender":"participant-a","message":"report_a","expect":{"outcome":"accepted"}},
+        {"at":"2030-01-02T12:00:00Z","sender":"participant-a","message":"retract_a_impossible_date","expect":{"outcome":"rejected","reason":"invalid_message"}},
+        {"at":"2030-01-02T12:00:00Z","sender":"participant-a","message":"retract_a_extra_field","expect":{"outcome":"rejected","reason":"invalid_message"}}
+      ],
+      "final": {"at":"2030-01-02T12:00:00Z","signals":{"participant-a/00000000-0000-4000-8000-000000000001":"active"},"independent_reporters":1}
+    }
+  ]
+}
